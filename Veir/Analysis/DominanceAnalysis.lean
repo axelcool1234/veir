@@ -166,6 +166,33 @@ private def intersect
       finger2 := iDoms[finger2]!
   finger1
 
+/- def domAux (A : Array Nat) (i : Nat) (doms : HashSet Nat) : HashSet Nat := -/
+  /- if A[i]! = i then -/
+    /- {i} -/
+  /- else -/
+    /- domAux A i (doms.insert A[i]!) -/
+
+/- def dom (A : Array Nat) (i : Nat) : HashSet Nat := -/
+  /- domAux A i ∅ -/
+
+/- def intersect'Aux -/
+    /- (index1 index2 : Nat) -/
+    /- (iDoms : Array Nat) : Nat := -/
+  /- if index1 > index2 then -/
+    /- intersect'Aux iDoms[index1]! index2 iDoms -/
+  /- else if index2 > index1 then -/
+    /- intersect'Aux index1 iDoms[index2]! iDoms -/
+  /- else -/
+    /- index1 -/
+
+/- def intersect' -/
+    /- (index1 index2 : Nat) -/
+    /- (iDoms : Array Nat) : Nat := -/
+  /- intersect'Aux index1 index2 iDoms -/
+
+/- theorem intersect'_good {x y : Nat} {iDoms : Array Nat} : dom iDoms (intersect' x y iDoms) = (dom iDoms x) ∩ (dom iDoms y) := by -/
+  /- sorry -/
+
 /--
 CHK fixpoint loop
 
