@@ -15,7 +15,7 @@ operations until the point lies in a block directly contained in `region`.
 If `point` already lies in `region`, it is returned unchanged. If the walk
 escapes the IR hierarchy before reaching `region`, return `none`.
 -/
-private partial def normalizeInsertPoint
+private def normalizeInsertPoint
     (region : RegionPtr)
     (point : InsertPoint)
     (irCtx : WfIRContext OpCode) : Option InsertPoint := do
@@ -25,6 +25,7 @@ private partial def normalizeInsertPoint
   let parentRegion ← block.getParent! irCtx.raw
   let parentOp ← parentRegion.getParent! irCtx.raw
   normalizeInsertPoint region (.before parentOp) irCtx
+partial_fixpoint
 
 /--
 Check dominance between two blocks that are already known
