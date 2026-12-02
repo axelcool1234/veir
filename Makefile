@@ -21,6 +21,10 @@ ctree-tests: build ## also interpret the LLVM tests with the CTree interpreter (
 	uv sync
 	uv run lit Test/ -v -Dctree=1
 
+.PHONY: check-format
+check-format: ## check Lean source formatting
+	Tools/check-format
+
 .PHONY: sqlite
 sqlite: build ## test sqlite3 parsing (expected to fail until fully supported)
 	test -f /tmp/sqlite3.c || (curl -sfL https://sqlite.org/2026/sqlite-amalgamation-3530300.zip -o /tmp/sqlite.zip && unzip -oqj /tmp/sqlite.zip '*/sqlite3.c' -d /tmp && rm /tmp/sqlite.zip)

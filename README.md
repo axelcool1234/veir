@@ -40,6 +40,11 @@ Our testing framework is split into two parts: unit tests written in Lean and
 command line tool `veir-opt`. The FileCheck tests require
 [uv](https://docs.astral.sh/uv/) to be installed.
 
+Run `make check-format` to check the repository's Lean files against Lean's
+formatter. It reports files that would change and exits nonzero if any differ
+or cannot be checked.
+To check specific files, run `Tools/check-format Veir.lean UnitTest.lean`.
+
 Run a single benchmark with `lake exe run-benchmarks <name>` (see
 [`Veir/Benchmarks.lean`](Veir/Benchmarks.lean) for the available names).
 

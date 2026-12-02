@@ -28,6 +28,7 @@
         (llvmPackages pkgs).llvm
         (llvmPackages pkgs).mlir
         pkg-config
+        python3
         uv
       ];
 
